@@ -1,0 +1,23 @@
+name: Forge the snake
+on:
+  schedule:
+    - cron: "0 0 */2 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: nitin040506
+          outputs: |
+            dist/snake-light.svg?color_snake=#9e0b0f&color_dots=#e8dfca,#b9c9a0,#8aa66b,#5f7f45,#3f5a2c
+            dist/snake-dark.svg?color_snake=#c1121f&color_dots=#2b2e33,#3f5234,#566f43,#6f8c57,#8fae74
+      - uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
